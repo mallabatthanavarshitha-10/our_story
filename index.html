@@ -18,6 +18,123 @@
     <link rel="stylesheet" href="./css/style.css">
 <link rel="stylesheet" href="./css/animations.css">
 <link rel="stylesheet" href="./css/responsive.css">
+
+    <!-- Styles for the hidden surprise letter -->
+    <style>
+        .surprise-message[hidden] {
+            display: none !important;
+        }
+
+        .surprise-message {
+            width: min(760px, 100%);
+            margin: 32px auto 0;
+            text-align: left;
+        }
+
+        .surprise-message.is-open {
+            display: block;
+            animation: surpriseLetterReveal .85s ease both;
+        }
+
+        .surprise-letter {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(24px, 5vw, 48px);
+            border: 1px solid rgba(255, 255, 255, .65);
+            border-radius: 22px;
+            background: linear-gradient(145deg, #fffafd, #fff0f5);
+            color: #61364b;
+            box-shadow: 0 18px 55px rgba(72, 20, 48, .18);
+            line-height: 1.9;
+        }
+
+        .surprise-letter p {
+            margin: 0 0 17px;
+        }
+
+        .surprise-letter h3 {
+            margin: 8px 0 22px;
+            color: #a13e68;
+            font-family: "Dancing Script", cursive;
+            font-size: clamp(30px, 5vw, 43px);
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        .letter-heart,
+        .letter-bottom-heart {
+            color: #d94d7c;
+            font-size: 34px;
+            text-align: center;
+        }
+
+        .letter-kicker {
+            margin: 5px 0 0 !important;
+            color: #b45a7b;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .letter-final {
+            color: #a13e68;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .letter-signature {
+            margin-top: 25px;
+            color: #8a5269;
+            font-family: "Dancing Script", cursive;
+            font-size: 23px;
+            text-align: right;
+        }
+
+        .letter-signature span {
+            color: #b33d6d;
+            font-size: 29px;
+        }
+
+        .letter-bottom-heart {
+            margin-top: 18px;
+        }
+
+        #surpriseButton {
+            cursor: pointer;
+        }
+
+        #surpriseButton:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 5px;
+        }
+
+        @keyframes surpriseLetterReveal {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .surprise-letter {
+                padding: 24px 20px;
+                border-radius: 16px;
+                font-size: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .surprise-message.is-open {
+                animation: none;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
@@ -64,9 +181,9 @@
     </header>
 
     <!-- BACKGROUND MUSIC -->
-    <audio id="backgroundMusic" loop preload="none">
-        <source src="images/music/background-song.mp3" type="audio/mpeg">
-    </audio>
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="./images/music/background-song.mp3" type="audio/mpeg">
+</audio>
 
     <main>
 
@@ -364,7 +481,84 @@
                 </button>
 
                 <div id="surpriseMessage" class="surprise-message"
-                    aria-live="polite"></div>
+                    aria-live="polite" aria-hidden="true" hidden>
+                    <article class="surprise-letter">
+                        <div class="letter-heart" aria-hidden="true">💌</div>
+                        <p class="letter-kicker">A LETTER FROM YOUR AMMU</p>
+                        <h3>To My Kanna… ❤️</h3>
+
+                        <p>
+                            If I could go back to 10 January 2026, I would tell
+                            the girl who went to college that an ordinary
+                            day would become the beginning of such a special story.
+                            I had no idea that the person I noticed that day would
+                            one day become my Life.
+                        </p>
+
+                        <p>
+                            I still remember our first conversation on 21 May,
+                            our first “I love you” on 24 May, our first outing,
+                            our first date, and our first photograph together.
+                            I remember preparing chicken biryani for our first
+                            month and how happy I felt when you ate it. These
+                            little memories are treasures I will always keep.
+                        </p>
+
+                        <p>
+                            I remember your birthday on 25 August, the photo
+                            frame I gave you, and how special that photograph
+                            was because it came from the very day I first saw you.
+                            I remember our little names too — Kanna, Maa, Nanna,
+                            Ammu and Papa. They make our bond feel so uniquely ours.
+                        </p>
+
+                        <p>
+                            Our story has had beautiful days and difficult days.
+                            There were moments when we misunderstood each other
+                            and times when I wished we could communicate better.
+                            But I am happy to see the care, support and efforts
+                            we have been making. I hope we keep listening to
+                            each other, understanding each other's feelings,
+                            and choosing kindness even when things are difficult.
+                        </p>
+
+                        <p>
+                            I will never forget our night ride, starting badminton
+                            together, and our beach day on 27 December. When you
+                            told me, “You are the only one in my life,” those
+                            words made me happier than I can explain. The teasing,
+                            our pre-wedding-style poses, and the moment you lifted
+                            me are memories I wish I could relive.
+                        </p>
+
+                        <p>
+                            I dream of a future where we support each other,
+                            meet each other's families, build a happy home,
+                            travel, laugh, celebrate little things, and make
+                            countless memories. I don't expect every day to be
+                            perfect. I just hope we keep communicating honestly
+                            and building our future together, one day at a time.
+                        </p>
+
+                        <p>
+                            Thank you for being part of my 2026 and for giving
+                            me memories I will always treasure. May 2027 bring
+                            us more understanding, more laughter, more adventures,
+                            and many beautiful chapters together.
+                        </p>
+
+                        <p class="letter-final">
+                            I love you, Kanna. Today, tomorrow, and in all the
+                            little moments still waiting for us. ❤️
+                        </p>
+
+                        <div class="letter-signature">
+                            Forever with love,<br>
+                            <span>Your Ammu ❤️</span>
+                        </div>
+                        <div class="letter-bottom-heart" aria-hidden="true">♡</div>
+                    </article>
+                </div>
 
             </div>
 
@@ -384,13 +578,13 @@
             <div class="promises-container">
 
                 <article class="promise-item">
-                    <span>01</span>
-                    <div>
-                        <h3>Our Special Names</h3>
-                        <p>To always call you Kanna, Maa and Nanna...</p>
-                    </div>
-                    <b>♡</b>
-                </article>
+    <span>01</span>
+    <div>
+        <h3>My First Thought ❤️</h3>
+        <p>You will always be my first thought, every single day.</p>
+    </div>
+    <b>♡</b>
+</article>
 
                 <article class="promise-item">
                     <span>02</span>
@@ -524,8 +718,38 @@
 
     <script src="js/music.js"></script>
     <script src="js/gallery.js"></script>
-    <script src="js/surprise.js"></script>
     <script src="js/script.js"></script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const surpriseButton = document.getElementById("surpriseButton");
+            const surpriseMessage = document.getElementById("surpriseMessage");
+
+            if (!surpriseButton || !surpriseMessage) return;
+
+            surpriseButton.setAttribute("aria-expanded", "false");
+
+            surpriseButton.addEventListener("click", function () {
+                surpriseMessage.hidden = false;
+                surpriseMessage.classList.add("is-open");
+                surpriseMessage.setAttribute("aria-hidden", "false");
+
+                surpriseButton.setAttribute("aria-expanded", "true");
+                surpriseButton.textContent = "Your Surprise Is Open ❤️";
+                surpriseButton.disabled = true;
+
+                window.setTimeout(function () {
+                    surpriseMessage.scrollIntoView({
+                        behavior: window.matchMedia(
+                            "(prefers-reduced-motion: reduce)"
+                        ).matches ? "auto" : "smooth",
+                        block: "center"
+                    });
+                }, 100);
+            });
+        });
+    </script>
 
 </body>
 </html>

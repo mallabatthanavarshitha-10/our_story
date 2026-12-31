@@ -1,69 +1,66 @@
 
 document.addEventListener("DOMContentLoaded", function () {
+
     const music = document.getElementById("backgroundMusic");
-    const musicButton = document.getElementById("musicToggle");
-    const musicIcon = document.getElementById("musicIcon");
+    const musicToggle = document.getElementById("musicToggle");
 
-    if (!music || !musicButton || !musicIcon) {
-        console.warn("Music elements were not found in index.html.");
-        return;
-    }
+    if (!music || !musicToggle) return;
 
-    let isPlaying = false;
+    const START_TIME = 31;
 
-    // Update the button appearance.
     function updateMusicButton() {
-        if (isPlaying) {
-            musicIcon.textContent = "Ⅱ";
-            musicButton.setAttribute("aria-label", "Pause background music");
-            musicButton.setAttribute("title", "Pause music");
-            musicButton.classList.add("music-playing");
+        if (music.paused) {
+            musicToggle.innerHTML = "♫ Play Music";
+            musicToggle.setAttribute("aria-pressed", "false");
         } else {
-            musicIcon.textContent = "♫";
-            musicButton.setAttribute("aria-label", "Play background music");
-            musicButton.setAttribute("title", "Play music");
-            musicButton.classList.remove("music-playing");
+            musicToggle.innerHTML = "♫ Stop Music";
+            musicToggle.setAttribute("aria-pressed", "true");
         }
     }
 
-    // Play or pause music when the button is clicked.
-    musicButton.addEventListener("click", async function () {
-        try {
-            if (music.paused) {
-                await music.play();
-                isPlaying = true;
-            } else {
-                music.pause();
-                isPlaying = false;
-            }
+    // Set song starting position
+    function playMusicFrom31Seconds() {
+        music.currentTime = START_TIME;
 
+        music.play()
+            .then(updateMusicButton)
+            .catch(function (error) {
+                console.log("Music could not play:", error);
+                updateMusicButton();
+            });
+    }
+
+    // Wait until audio is ready, then attempt autoplay
+    music.addEventListener("loadedmetadata", function () {
+        playMusicFrom31Seconds();
+    }, { once: true });
+
+    if (music.readyState >= 1) {
+        playMusicFrom31Seconds();
+    } else {
+        music.load();
+    }
+
+    // Play / Stop button
+    musicToggle.addEventListener("click", function () {
+
+        if (music.paused) {
+            playMusicFrom31Seconds();
+        } else {
+            music.pause();
             updateMusicButton();
-        } catch (error) {
-            console.error("Unable to play background music:", error);
-            isPlaying = false;
-            updateMusicButton();
-            alert("Please check that your background song is uploaded correctly.");
         }
+
     });
 
-    // Keep the button in sync if playback changes.
-    music.addEventListener("play", function () {
-        isPlaying = true;
-        updateMusicButton();
+    // Keep button synchronized
+    music.addEventListener("play", updateMusicButton);
+    music.addEventListener("pause", updateMusicButton);
+
+    // Stop music when leaving website
+    window.addEventListener("pagehide", function () {
+        music.pause();
+        music.currentTime = 0;
     });
 
-    music.addEventListener("pause", function () {
-        isPlaying = false;
-        updateMusicButton();
-    });
-
-    music.addEventListener("ended", function () {
-        isPlaying = false;
-        updateMusicButton();
-    });
-
-    // Start with music paused. The visitor can start it using the button.
-    music.pause();
-    updateMusicButton();
 });
-
