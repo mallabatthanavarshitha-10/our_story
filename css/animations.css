@@ -1,0 +1,458 @@
+
+/* =====================================================
+   OUR LITTLE LOVE STORY ❤️
+   Romantic Animations
+   Varshitha & Abhishek
+===================================================== */
+
+
+/* ================= FLOATING HEARTS ================= */
+
+@keyframes floatHeart {
+
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: translateY(0) rotate(180deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+
+/* ================= HEARTBEAT ================= */
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.12);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+
+    75% {
+        transform: scale(1.15);
+    }
+
+}
+
+.logo-heart,
+.forever-heart {
+    animation: heartbeat 2s infinite;
+}
+
+
+/* ================= GLOW EFFECT ================= */
+
+@keyframes pinkGlow {
+
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 79, 135, 0.2);
+    }
+
+    50% {
+        box-shadow:
+            0 0 25px rgba(255, 79, 135, 0.6),
+            0 0 45px rgba(255, 79, 135, 0.2);
+    }
+
+}
+
+.hero-image img {
+    animation: pinkGlow 4s ease-in-out infinite;
+}
+
+
+/* ================= HERO TEXT APPEAR ================= */
+
+@keyframes fadeInUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.hero-small-title {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.hero-content h1 {
+    animation: fadeInUp 1s ease 0.2s both;
+}
+
+.hero-content h2 {
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.hero-description {
+    animation: fadeInUp 1s ease 0.6s both;
+}
+
+.hero-content .primary-button {
+    animation: fadeInUp 1s ease 0.8s both;
+}
+
+
+/* ================= HERO IMAGE FLOAT ================= */
+
+@keyframes imageFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+.hero-image {
+    animation: imageFloat 5s ease-in-out infinite;
+}
+
+
+/* ================= SOFT ROTATION ================= */
+
+@keyframes softRotate {
+
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+
+}
+
+.hero-decoration span:nth-child(1) {
+    animation: softRotate 4s ease-in-out infinite;
+}
+
+.hero-decoration span:nth-child(2) {
+    animation: softRotate 5s ease-in-out infinite reverse;
+}
+
+.hero-decoration span:nth-child(3) {
+    animation: softRotate 4.5s ease-in-out infinite;
+}
+
+
+/* ================= BUTTON SHINE ================= */
+
+.primary-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.primary-button::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -120%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.primary-button:hover::before {
+    left: 150%;
+}
+
+
+/* ================= TIMELINE ANIMATION ================= */
+
+@keyframes timelinePulse {
+
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 79, 135, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(255, 79, 135, 0.8);
+    }
+
+}
+
+.timeline-icon {
+    animation: timelinePulse 3s ease-in-out infinite;
+}
+
+.timeline-item:nth-child(2) .timeline-icon {
+    animation-delay: 0.5s;
+}
+
+.timeline-item:nth-child(3) .timeline-icon {
+    animation-delay: 1s;
+}
+
+.timeline-item:nth-child(4) .timeline-icon {
+    animation-delay: 1.5s;
+}
+
+
+/* ================= MEMORY CARD ANIMATION ================= */
+
+.memory-card {
+    animation: fadeInUp 0.8s ease both;
+}
+
+.memory-card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.memory-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.memory-card:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+.memory-card:nth-child(5) {
+    animation-delay: 0.6s;
+}
+
+.memory-card:nth-child(6) {
+    animation-delay: 0.75s;
+}
+
+
+/* ================= GALLERY IMAGE HOVER ================= */
+
+.gallery-image {
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.gallery-image:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow:
+        0 0 20px rgba(255, 79, 135, 0.4),
+        0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ================= ENVELOPE FLOAT ================= */
+
+@keyframes envelopeFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(4deg);
+    }
+
+}
+
+.surprise-envelope {
+    animation: envelopeFloat 3s ease-in-out infinite;
+}
+
+
+/* ================= SURPRISE MESSAGE APPEAR ================= */
+
+@keyframes messageReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+.surprise-message.show {
+    animation: messageReveal 0.8s ease forwards;
+}
+
+
+/* ================= PROMISE HOVER ================= */
+
+.promise-item {
+    transition:
+        transform 0.4s ease,
+        background 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.promise-item:hover {
+    box-shadow: 0 5px 20px rgba(255, 79, 135, 0.15);
+}
+
+
+/* ================= FOREVER HEART GLOW ================= */
+
+@keyframes foreverGlow {
+
+    0%, 100% {
+        text-shadow: 0 0 10px var(--pink);
+    }
+
+    50% {
+        text-shadow:
+            0 0 20px var(--pink),
+            0 0 40px var(--pink),
+            0 0 60px rgba(255, 79, 135, 0.5);
+    }
+
+}
+
+.forever-heart {
+    animation:
+        heartbeat 2s infinite,
+        foreverGlow 3s ease-in-out infinite;
+}
+
+
+/* ================= SIGNATURE ANIMATION ================= */
+
+@keyframes signatureAppear {
+
+    from {
+        opacity: 0;
+        letter-spacing: 5px;
+    }
+
+    to {
+        opacity: 1;
+        letter-spacing: 0;
+    }
+
+}
+
+.forever-signature span {
+    animation: signatureAppear 2s ease forwards;
+}
+
+
+/* ================= NAVIGATION HOVER ================= */
+
+.nav-link {
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.nav-link:hover {
+    transform: translateY(-2px);
+}
+
+
+/* ================= IMAGE HOVER ================= */
+
+.memory-card img,
+.future-image img {
+    transition: transform 0.5s ease;
+}
+
+.memory-card:hover img {
+    transform: scale(1.06);
+}
+
+
+/* ================= SCROLL REVEAL SUPPORT ================= */
+
+/*
+   JavaScript will add the "reveal" class
+   to elements when they enter the viewport.
+*/
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ================= SOFT FADE ================= */
+
+@keyframes softFade {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+.section-heading {
+    animation: softFade 1s ease;
+}
+
+
+/* ================= ACCESSIBILITY ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}

@@ -1,0 +1,1215 @@
+
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+:root {
+    --dark: #19070e;
+    --burgundy: #2b0c19;
+    --burgundy-light: #431326;
+    --pink: #ff4f91;
+    --soft-pink: #ffb2ce;
+    --cream: #fff4f7;
+    --white: #ffffff;
+    --text: #4c2636;
+    --shadow: 0 15px 40px rgba(25, 7, 14, 0.18);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+section {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 65px;
+    position: relative;
+    z-index: 2;
+}
+
+.section-heart {
+    display: block;
+    font-size: 38px;
+    color: var(--pink);
+    margin-bottom: 12px;
+}
+
+.section-kicker {
+    color: var(--pink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 5vw, 62px);
+    color: var(--burgundy);
+    margin-bottom: 14px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #80616f;
+}
+
+.light-heading h2,
+.light-heading p {
+    color: var(--white);
+}
+
+.light-heading .section-heart {
+    color: var(--soft-pink);
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    overflow: hidden;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -60px;
+    color: rgba(255, 79, 145, 0.25);
+    font-size: 24px;
+    animation: floatHeart 14s linear infinite;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 30%;
+    animation-delay: 4s;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 55%;
+    animation-delay: 7s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 75%;
+    animation-delay: 2s;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 90%;
+    animation-delay: 9s;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: 92px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: rgba(20, 4, 11, 0.97);
+    border-bottom: 1px solid rgba(255, 79, 145, 0.15);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--soft-pink);
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.logo-heart {
+    color: var(--pink);
+    font-family: Arial, sans-serif;
+    font-size: 40px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link {
+    padding: 13px 17px;
+    color: #ead8df;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--pink);
+    color: var(--white);
+    box-shadow: 0 5px 20px rgba(255, 79, 145, 0.3);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.music-button {
+    padding: 13px 22px;
+    border: 1px solid var(--pink);
+    border-radius: 30px;
+    background: transparent;
+    color: white;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    background: var(--pink);
+}
+
+.menu-toggle {
+    display: none;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 26px;
+}
+
+
+/* =========================
+   HOME / HERO
+========================= */
+
+.hero-section {
+    min-height: calc(100vh - 92px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    isolation: isolate;
+    background: var(--dark);
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.hero-background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 5, 12, 0.82) 0%,
+            rgba(20, 5, 12, 0.62) 42%,
+            rgba(20, 5, 12, 0.25) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(20, 5, 12, 0.28),
+            rgba(20, 5, 12, 0.12)
+        );
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 1100px;
+    padding: 90px 30px 120px;
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.hero-small-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: #ffe1eb;
+    margin-bottom: 42px;
+}
+
+.hero-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(55px, 8vw, 115px);
+    line-height: 1.2;
+    color: white;
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+.hero-content h1 span {
+    color: #ff83b0;
+}
+
+.hero-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(36px, 5vw, 65px);
+    color: #ffbfd5;
+    margin-top: 25px;
+    margin-bottom: 40px;
+}
+
+.hero-description {
+    max-width: 700px;
+    margin: 0 auto;
+    color: white;
+    font-size: 19px;
+    line-height: 2;
+}
+
+.hero-divider {
+    color: #ff83b0;
+    font-size: 38px;
+    margin: 22px 0;
+}
+
+.primary-button {
+    display: inline-block;
+    padding: 16px 34px;
+    border: none;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #ff4f91, #d92f72);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(255, 79, 145, 0.3);
+    transition: 0.3s;
+}
+
+.primary-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(255, 79, 145, 0.45);
+}
+
+.hero-decoration span {
+    position: absolute;
+    color: rgba(255, 190, 215, 0.7);
+    font-size: 45px;
+}
+
+.hero-decoration span:nth-child(1) {
+    top: 12%;
+    left: 11%;
+}
+
+.hero-decoration span:nth-child(2) {
+    right: 10%;
+    bottom: 17%;
+}
+
+.hero-decoration span:nth-child(3) {
+    right: 14%;
+    top: 25%;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: white;
+    font-size: 12px;
+    z-index: 3;
+}
+
+
+/* =========================
+   OUR STORY
+========================= */
+
+.story-section {
+    padding: 110px 7%;
+    background:
+        linear-gradient(rgba(255, 244, 247, 0.94), rgba(255, 244, 247, 0.96)),
+        url("../images/special-moments/first-together.jpg") center/cover fixed;
+}
+
+.story-timeline {
+    position: relative;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.story-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(transparent, #f58aaf, #f58aaf, transparent);
+}
+
+.timeline-card {
+    position: relative;
+    width: 50%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 65px;
+}
+
+.timeline-card.left {
+    padding-right: 55px;
+    text-align: right;
+}
+
+.timeline-card.right {
+    margin-left: 50%;
+    padding-left: 55px;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 30px;
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--pink);
+    color: white;
+    border: 5px solid #ffe3ed;
+    z-index: 2;
+    box-shadow: 0 5px 15px rgba(255, 79, 145, 0.25);
+}
+
+.timeline-card.left .timeline-dot {
+    right: -21px;
+}
+
+.timeline-card.right .timeline-dot {
+    left: -21px;
+}
+
+.timeline-image {
+    height: 260px;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    border: 7px solid white;
+}
+
+.timeline-image img {
+    transition: transform 0.5s;
+}
+
+.timeline-card:hover .timeline-image img {
+    transform: scale(1.06);
+}
+
+.timeline-content {
+    margin-top: 18px;
+    padding: 24px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    text-align: left;
+}
+
+.timeline-date {
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.timeline-content h3 {
+    color: var(--burgundy);
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    margin: 9px 0;
+}
+
+.timeline-content p {
+    color: #795d6a;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.story-ending {
+    max-width: 650px;
+    margin: 70px auto 0;
+    text-align: center;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.story-ending span {
+    font-size: 38px;
+    color: var(--pink);
+}
+
+.story-ending h3 {
+    margin: 10px 0;
+    font-family: 'Dancing Script', cursive;
+    font-size: 35px;
+    color: var(--burgundy);
+}
+
+.story-ending p {
+    color: #80616f;
+    font-size: 13px;
+}
+
+
+/* =========================
+   MEMORIES
+========================= */
+
+.memories-section {
+    padding: 110px 7%;
+    background:
+        linear-gradient(rgba(35, 8, 20, 0.88), rgba(35, 8, 20, 0.92)),
+        url("../images/special-moments/beach-01.jpg") center/cover fixed;
+}
+
+.memories-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.memory-card {
+    overflow: hidden;
+    background: #fff8fa;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+    transition: 0.35s;
+}
+
+.memory-card:hover {
+    transform: translateY(-9px);
+}
+
+.memory-photo {
+    height: 270px;
+    overflow: hidden;
+}
+
+.memory-photo img {
+    transition: transform 0.5s;
+}
+
+.memory-card:hover .memory-photo img {
+    transform: scale(1.08);
+}
+
+.memory-info {
+    padding: 22px;
+    position: relative;
+}
+
+.memory-info span {
+    color: #e7a2bb;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.memory-info h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 29px;
+    color: var(--burgundy);
+    margin: 7px 0;
+}
+
+.memory-info p {
+    font-size: 12px;
+    color: #8b6878;
+}
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.gallery-section {
+    padding: 110px 7%;
+    background:
+        linear-gradient(rgba(255, 247, 250, 0.94), rgba(255, 239, 245, 0.95)),
+        url("../images/special-moments/beach-02.jpg") center/cover fixed;
+}
+
+.gallery-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 330px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: white;
+    padding: 8px;
+    box-shadow: var(--shadow);
+}
+
+.gallery-item img {
+    border-radius: 11px;
+    cursor: pointer;
+    transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.07);
+}
+
+.gallery-item figcaption {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    padding: 18px;
+    text-align: center;
+    color: white;
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    background: linear-gradient(transparent, rgba(20, 4, 11, 0.8));
+    border-radius: 0 0 11px 11px;
+    pointer-events: none;
+}
+
+
+/* =========================
+   LIGHTBOX
+========================= */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(12, 3, 8, 0.94);
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 5px solid white;
+    border-radius: 10px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 45px;
+}
+
+
+/* =========================
+   SURPRISE
+========================= */
+
+.surprise-section {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 25px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(30, 5, 16, 0.78), rgba(30, 5, 16, 0.86)),
+        url("../images/special-moments/ice-cream-outing.jpg") center/cover fixed;
+}
+
+.surprise-content {
+    max-width: 720px;
+    padding: 55px 45px;
+    border: 1px solid rgba(255, 190, 215, 0.4);
+    border-radius: 25px;
+    background: rgba(37, 8, 21, 0.65);
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+.surprise-envelope {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+.surprise-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 65px;
+    color: var(--soft-pink);
+    margin-bottom: 20px;
+}
+
+.surprise-content > p:not(.section-kicker) {
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 28px;
+}
+
+.surprise-message {
+    margin-top: 30px;
+    color: #ffe0eb;
+    font-size: 15px;
+    line-height: 2;
+}
+
+
+/* =========================
+   PROMISES
+========================= */
+
+.promises-section {
+    padding: 110px 7%;
+    background:
+        linear-gradient(rgba(38, 8, 22, 0.88), rgba(38, 8, 22, 0.91)),
+        url("../images/special-moments/beach-02.jpg") center/cover fixed;
+}
+
+.promises-container {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.promise-item {
+    display: grid;
+    grid-template-columns: 45px 1fr 35px;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    border: 1px solid rgba(255, 190, 215, 0.25);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(8px);
+    color: white;
+    transition: 0.3s;
+}
+
+.promise-item:hover {
+    transform: translateX(7px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.promise-item > span {
+    color: var(--soft-pink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.promise-item h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: #ffc0d6;
+    margin-bottom: 5px;
+}
+
+.promise-item p {
+    font-size: 13px;
+    color: #f7e5ec;
+    line-height: 1.8;
+}
+
+.promise-item b {
+    font-size: 27px;
+    color: var(--pink);
+}
+
+
+/* =========================
+   FUTURE
+========================= */
+
+.future-section {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    isolation: isolate;
+    padding: 100px 25px;
+    color: white;
+    background: var(--dark);
+}
+
+.future-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.future-background img {
+    object-position: center 40%;
+}
+
+.future-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(25, 5, 14, 0.72);
+}
+
+.future-content {
+    max-width: 780px;
+}
+
+.future-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(48px, 7vw, 78px);
+    color: #ffc0d6;
+    margin-bottom: 25px;
+}
+
+.future-content > p:not(.section-kicker) {
+    font-size: 16px;
+    line-height: 2;
+    color: white;
+}
+
+.future-quote {
+    margin-top: 35px;
+    padding: 22px;
+    border: 1px solid rgba(255, 190, 215, 0.55);
+    border-radius: 12px;
+    color: #ffc0d6;
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    background: rgba(30, 5, 15, 0.4);
+}
+
+.future-heart {
+    display: block;
+    margin-top: 25px;
+    font-size: 45px;
+    color: var(--pink);
+}
+
+
+/* =========================
+   FOREVER
+========================= */
+
+.forever-section {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 25px;
+    isolation: isolate;
+    color: white;
+    background: var(--dark);
+}
+
+.forever-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url("../images/special-moments/beach-01.jpg") center/cover no-repeat;
+}
+
+.forever-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        135deg,
+        rgba(26, 5, 15, 0.9),
+        rgba(79, 13, 43, 0.78)
+    );
+}
+
+.forever-content {
+    max-width: 760px;
+}
+
+.forever-heart {
+    font-size: 65px;
+    color: var(--soft-pink);
+    margin-bottom: 20px;
+}
+
+.forever-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(55px, 8vw, 90px);
+    color: #ffb5d0;
+    margin-bottom: 20px;
+}
+
+.forever-content > p:not(.section-kicker) {
+    font-size: 15px;
+    line-height: 2;
+    color: #fff0f5;
+}
+
+.forever-content h3 {
+    margin-top: 30px;
+    color: white;
+    font-size: 22px;
+}
+
+.forever-signature {
+    margin-top: 45px;
+}
+
+.forever-signature p {
+    color: #f5dbe5;
+    font-size: 14px;
+}
+
+.forever-signature span {
+    display: block;
+    margin-top: 10px;
+    color: #ff9cbe;
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.main-footer {
+    padding: 45px 20px;
+    text-align: center;
+    color: #f8dce7;
+    background: #16040b;
+}
+
+.main-footer p {
+    font-size: 13px;
+    line-height: 2;
+}
+
+.footer-heart {
+    margin: 18px 0;
+    color: var(--soft-pink);
+    font-family: 'Dancing Script', cursive;
+    font-size: 27px;
+}
+
+.copyright {
+    color: #b98b9e;
+    font-size: 11px !important;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1100px) {
+
+    .main-header {
+        padding: 15px 3%;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .navigation {
+        gap: 2px;
+    }
+
+    .nav-link {
+        padding: 11px 10px;
+        font-size: 12px;
+    }
+
+    .music-button {
+        padding: 11px 14px;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .main-header {
+        min-height: 75px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: #19070e;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .navigation.show {
+        display: flex;
+    }
+
+    .nav-link {
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .hero-section {
+        min-height: 750px;
+    }
+
+    .hero-background-image {
+        object-position: 65% center;
+    }
+
+    .hero-content {
+        padding: 80px 20px;
+    }
+
+    .hero-small-title {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .memories-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .story-timeline::before {
+        left: 20px;
+    }
+
+    .timeline-card,
+    .timeline-card.left,
+    .timeline-card.right {
+        width: 100%;
+        margin-left: 0;
+        padding-left: 65px;
+        padding-right: 0;
+        text-align: left;
+    }
+
+    .timeline-card.left .timeline-dot,
+    .timeline-card.right .timeline-dot {
+        left: -1px;
+        right: auto;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .logo-heart {
+        font-size: 32px;
+    }
+
+    .music-button {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .hero-section {
+        min-height: 720px;
+    }
+
+    .hero-background-image {
+        object-position: 65% center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(20, 5, 12, 0.78),
+            rgba(20, 5, 12, 0.43)
+        );
+    }
+
+    .hero-content h1 {
+        font-size: 53px;
+    }
+
+    .hero-content h2 {
+        font-size: 39px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .story-section,
+    .memories-section,
+    .gallery-section,
+    .promises-section {
+        padding: 75px 20px;
+    }
+
+    .memories-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-photo {
+        height: 300px;
+    }
+
+    .gallery-item {
+        height: 350px;
+    }
+
+    .timeline-image {
+        height: 220px;
+    }
+
+    .timeline-content {
+        padding: 19px;
+    }
+
+    .timeline-content h3 {
+        font-size: 26px;
+    }
+
+    .promise-item {
+        grid-template-columns: 30px 1fr 20px;
+        gap: 12px;
+        padding: 20px 14px;
+    }
+
+    .promise-item h3 {
+        font-size: 23px;
+    }
+
+    .promise-item p {
+        font-size: 11px;
+    }
+
+    .surprise-content {
+        padding: 40px 20px;
+    }
+
+    .surprise-content h2 {
+        font-size: 52px;
+    }
+
+    .future-content h2 {
+        font-size: 49px;
+    }
+
+    .future-quote {
+        font-size: 25px;
+    }
+}
